@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="465" viewBox="0 0 1120 465" role="img" aria-labelledby="title desc">
+  <title id="title">Candidock application architecture</title>
+  <desc id="desc">The Next.js UI calls FastAPI. FastAPI persists recruiting data in PostgreSQL and calls Ollama or cloud models through LiteLLM.</desc>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" fill="#b9aebf" opacity=".43"/>
+    </pattern>
+    <pattern id="hatch-0" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path d="M 2 0 v 9" stroke="#237a4e" stroke-width="1" opacity=".27"/>
+    </pattern>
+    <pattern id="hatch-1" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path d="M 2 0 v 9" stroke="#1c67a2" stroke-width="1" opacity=".27"/>
+    </pattern>
+    <pattern id="hatch-2" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path d="M 2 0 v 9" stroke="#955708" stroke-width="1" opacity=".27"/>
+    </pattern>
+    <pattern id="hatch-3" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path d="M 2 0 v 9" stroke="#7040a5" stroke-width="1" opacity=".27"/>
+    </pattern>
+    <pattern id="hatch-4" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path d="M 2 0 v 9" stroke="#ab455d" stroke-width="1" opacity=".27"/>
+    </pattern>
+  </defs>
+  <rect x="9" y="8" width="1102" height="449" rx="24" fill="#fffdf7"/>
+  <rect x="10" y="9" width="1100" height="447" rx="23" fill="url(#dots)"/>
+  <path d="M 24 9 Q 560 6 1096 8 Q 1112 7 1111 23 L 1110 442 Q 1112 458 1096 457 Q 560 459 24 456 Q 8 458 9 442 L 10 23 Q 8 8 24 9 Z" fill="none" stroke="#8d8999" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 15 23 Q 11 11 33 12 L 1084 11 M 1106 430 Q 1110 454 1085 453 L 39 454" fill="none" stroke="#8d8999" stroke-width="1" opacity="0.48" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="51" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="19" font-weight="800" fill="#7040a5">Candidock</text>
+  <text x="48" y="96" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="40" font-weight="800" fill="#242539" letter-spacing="-0.8">Application architecture</text>
+  <text x="49" y="127" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="21" font-weight="500" fill="#52586b">The recruiting UI, application API, and model gateway.</text>
+  <rect x="49" y="157" width="318" height="137" rx="15" fill="#f1e8fc"/>
+  <path d="M 64 158 Q 208 155 352 157 Q 368 156 367 172 L 366 279 Q 368 295 352 294 Q 208 296 64 293 Q 48 295 49 279 L 50 172 Q 48 157 64 158 Z" fill="none" stroke="#7040a5" stroke-width="1.6" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 55 172 Q 51 160 73 161 L 340 160 M 362 267 Q 366 291 341 290 L 79 291" fill="none" stroke="#7040a5" stroke-width="1" opacity="0.48" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="65" y="190" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="21" font-weight="750" fill="#7040a5">Recruiting UI</text>
+  <text x="65" y="229" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="29" font-weight="800" fill="#242539">Next.js</text>
+  <text x="65" y="267" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="17" font-weight="500" fill="#52586b">Roles, resumes, and reports</text>
+  <path d="M 371 226 Q 381.5 222 392 226 m -8 -6 l 8 6 -8 6" fill="none" stroke="#52586b" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="397" y="157" width="318" height="137" rx="15" fill="#fce9ed"/>
+  <path d="M 412 158 Q 556 155 700 157 Q 716 156 715 172 L 714 279 Q 716 295 700 294 Q 556 296 412 293 Q 396 295 397 279 L 398 172 Q 396 157 412 158 Z" fill="none" stroke="#ab455d" stroke-width="1.6" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 403 172 Q 399 160 421 161 L 688 160 M 710 267 Q 714 291 689 290 L 427 291" fill="none" stroke="#ab455d" stroke-width="1" opacity="0.48" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="413" y="190" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="21" font-weight="750" fill="#ab455d">Application API</text>
+  <text x="413" y="229" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="29" font-weight="800" fill="#242539">FastAPI</text>
+  <text x="413" y="267" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="17" font-weight="500" fill="#52586b">Evaluations and Harry chatbot</text>
+  <path d="M 719 226 Q 729.5 222 740 226 m -8 -6 l 8 6 -8 6" fill="none" stroke="#52586b" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="745" y="157" width="318" height="137" rx="15" fill="#e5f2fd"/>
+  <path d="M 760 158 Q 904 155 1048 157 Q 1064 156 1063 172 L 1062 279 Q 1064 295 1048 294 Q 904 296 760 293 Q 744 295 745 279 L 746 172 Q 744 157 760 158 Z" fill="none" stroke="#1c67a2" stroke-width="1.6" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 751 172 Q 747 160 769 161 L 1036 160 M 1058 267 Q 1062 291 1037 290 L 775 291" fill="none" stroke="#1c67a2" stroke-width="1" opacity="0.48" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="761" y="190" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="21" font-weight="750" fill="#1c67a2">Model gateway</text>
+  <text x="761" y="229" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="29" font-weight="800" fill="#242539">LiteLLM</text>
+  <text x="761" y="267" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="17" font-weight="500" fill="#52586b">Ollama or cloud providers</text>
+  <path d="M 556 300 Q 559 314.5 556 329 m -6 -8 l 6 8 6 -8" fill="none" stroke="#52586b" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="397" y="337" width="318" height="83" rx="15" fill="#e7f7e9"/>
+  <rect x="397" y="337" width="318" height="83" rx="15" fill="url(#hatch-0)"/>
+  <path d="M 412 338 Q 556 335 700 337 Q 716 336 715 352 L 714 405 Q 716 421 700 420 Q 556 422 412 419 Q 396 421 397 405 L 398 352 Q 396 337 412 338 Z" fill="none" stroke="#237a4e" stroke-width="1.6" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 403 352 Q 399 340 421 341 L 688 340 M 710 393 Q 714 417 689 416 L 427 417" fill="none" stroke="#237a4e" stroke-width="1" opacity="0.48" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="417" y="370" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="24" font-weight="800" fill="#237a4e">PostgreSQL</text>
+  <text x="417" y="398" text-anchor="start" font-family="Lato, system-ui, sans-serif" font-size="17" font-weight="500" fill="#52586b">Stores recruiting data</text>
+</svg>

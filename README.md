@@ -2,9 +2,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-banner-light.svg">
-    <img src="docs/assets/hero-banner-light.svg" alt="Candidock helps recruiters review and rank resumes for open roles" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/candidock-banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/candidock-banner-light.svg">
+    <img src="docs/assets/candidock-banner-light.svg" alt="Candidock helps recruiters review and rank resumes for open roles" width="100%">
   </picture>
 </p>
 
@@ -70,9 +70,9 @@ The product screenshots were captured before the Candidock rename.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/architecture-light.svg">
-    <img src="docs/assets/architecture-light.svg" alt="The Next.js client calls FastAPI, which reads PostgreSQL and sends AI requests to local or cloud models through LiteLLM" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/candidock-architecture-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/candidock-architecture-light.svg">
+    <img src="docs/assets/candidock-architecture-light.svg" alt="The Next.js client calls FastAPI, which reads PostgreSQL and sends AI requests to local or cloud models through LiteLLM" width="100%">
   </picture>
 </p>
 
