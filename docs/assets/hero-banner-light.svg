@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 340" width="1040" height="340" role="img" aria-labelledby="title">
-  <title id="title">HRFast</title>
+  <title id="title">Candidock</title>
   <rect x="2" y="2" width="1036" height="336" rx="26" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
   <rect x="47" y="72" width="6" height="184" rx="3" fill="#1e40af" stroke="none" stroke-width="2"/>
-  <text x="76" y="135" font-family="system-ui, sans-serif" font-size="72" font-weight="760" fill="#0f172a">HRFast</text>
+  <text x="76" y="135" font-family="system-ui, sans-serif" font-size="72" font-weight="760" fill="#0f172a">Candidock</text>
   <text x="80" y="187" font-family="system-ui, sans-serif" font-size="31" font-weight="650" fill="#1e40af">AI-assisted resume review</text>
   <text x="80" y="229" font-family="system-ui, sans-serif" font-size="22" font-weight="400" fill="#475569">Manage openings, evaluate resumes,</text>
   <text x="80" y="259" font-family="system-ui, sans-serif" font-size="22" font-weight="400" fill="#475569">and review ranked candidates.</text>

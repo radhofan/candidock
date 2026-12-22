@@ -9,7 +9,7 @@ const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'HRFast - AI Hiring Engine',
+  title: 'Candidock - AI Hiring Engine',
   description: 'AI-powered applicant tracking and evaluation system.',
 };
 
@@ -23,7 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {/* Logo */}
             <div className='mb-8 px-2'>
               <span className='text-xl font-bold bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent'>
-                ⚡ HRFast
+                ⚡ Candidock
               </span>
               <p className='text-[10px] text-slate-500 mt-1 uppercase tracking-widest'>
                 AI CV Engine
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <NavLink href='/chatbot' label='Harry Chatbot' icon='💬' />
 
             <div className='mt-auto px-2 pt-8 border-t border-white/5'>
-              <p className='text-[10px] text-slate-600'>v1.0.0 · HRFast</p>
+              <p className='text-[10px] text-slate-600'>v1.0.0 · Candidock</p>
             </div>
           </aside>
 

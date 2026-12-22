@@ -1,6 +1,6 @@
-# HRFast Code of Conduct
+# Candidock Code of Conduct
 
-We welcome people of all backgrounds and experience levels. This code applies to issues, pull requests, discussions, and other spaces where people participate in HRFast.
+We welcome people of all backgrounds and experience levels. This code applies to issues, pull requests, discussions, and other spaces where people participate in Candidock.
 
 - Treat people with respect and keep feedback focused on the work.
 - Give others room to ask questions and disagree constructively.

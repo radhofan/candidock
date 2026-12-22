@@ -10,7 +10,7 @@ export default function ChatbotPage() {
     {
       role: "assistant",
       content:
-        "Hello! I am Harry, your HRFast assistant. I can query our SQL database using natural language. Ask me about test scores, job roles, candidate details, or averages!",
+        "Hello! I am Harry, your Candidock assistant. I can query our SQL database using natural language. Ask me about test scores, job roles, candidate details, or averages!",
     },
   ]);
   const [input, setInput] = useState("");

@@ -1,14 +1,15 @@
-# HRFast
+# Candidock
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-banner-light.svg">
-    <img src="docs/assets/hero-banner-light.svg" alt="HRFast helps recruiters review and rank resumes for open roles" width="100%">
+    <img src="docs/assets/hero-banner-light.svg" alt="Candidock helps recruiters review and rank resumes for open roles" width="100%">
   </picture>
 </p>
 
 <p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981?style=flat-square" alt="MIT license"></a>
   <a href="web/package.json"><img src="https://img.shields.io/badge/Frontend-Next.js-2563eb?style=flat-square" alt="Next.js frontend"></a>
   <a href="api/requirements.txt"><img src="https://img.shields.io/badge/API-FastAPI-0f766e?style=flat-square" alt="FastAPI backend"></a>
   <a href="docker-compose.yml"><img src="https://img.shields.io/badge/Local%20LLM-Ollama-7c3aed?style=flat-square" alt="Local LLM via Ollama"></a>
@@ -24,19 +25,21 @@
 
 ---
 
-**HRFast is an applicant tracking system for reviewing resumes against job requirements.** Recruiters can manage openings, import PDF resumes, run batch evaluations, and inspect ranked candidates alongside the reasoning behind their scores. The built-in Harry chatbot answers questions about roles, candidates, and results.
+**Candidock is an applicant tracking system for reviewing resumes against job requirements.** Recruiters can manage openings, import PDF resumes, run batch evaluations, and inspect ranked candidates alongside the reasoning behind their scores. The built-in Harry chatbot answers questions about roles, candidates, and results.
 
 ## Quick Start
 
 With Git and Docker Compose installed, clone the repo and start the local development stack:
 
 ```bash
-git clone https://github.com/radhofan/hrfast.git
-cd hrfast
+git clone https://github.com/radhofan/candidock.git
+cd candidock
 docker compose up --build
 ```
 
 Open the [dashboard](http://localhost:3000) or the [interactive API docs](http://localhost:8000/docs). Compose starts PostgreSQL, Ollama, FastAPI, and Next.js, and pulls the `llama3.2` model. Allow the model download to finish before running an evaluation. Stop the stack with `docker compose down`.
+
+If you previously ran the stack under the `hrfast` Compose project, use `docker compose -p hrfast up --build` to reuse its existing containers and volumes after the folder rename.
 
 ## Features
 
@@ -48,7 +51,9 @@ Open the [dashboard](http://localhost:3000) or the [interactive API docs](http:/
 | Candidate reports | Inspect the evaluation rationale and extracted skills behind each score. |
 | Harry chatbot | Ask about candidates, scores, openings, and recruiting statistics. |
 
-![HRFast dashboard with role and candidate summaries](web/public/images/screenshots/dashboard.png)
+![Dashboard with role and candidate summaries](web/public/images/screenshots/dashboard.png)
+
+The product screenshots were captured before the Candidock rename.
 
 <details>
 <summary><strong>Resume upload, leaderboard, and chatbot screenshots</strong></summary>
@@ -88,7 +93,7 @@ To verify the main workflow, create a role, upload a sample PDF you can share, s
 ## Documentation and Help
 
 - [API docs](http://localhost:8000/docs) while the local stack is running.
-- [GitHub Issues](https://github.com/radhofan/hrfast/issues) for bugs, usage questions, and feature requests.
+- [GitHub Issues](https://github.com/radhofan/candidock/issues) for bugs, usage questions, and feature requests.
 - [Contributing](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) for participating in the project.
 
 <details>
