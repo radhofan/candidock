@@ -17,6 +17,7 @@
 
 <p align="center">
   <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Contributing</a> &nbsp;·&nbsp;
   <a href="#features">Features</a> &nbsp;·&nbsp;
   <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
   <a href="#verification">Verification</a> &nbsp;·&nbsp;
@@ -94,7 +95,6 @@ To verify the main workflow, create a role, upload a sample PDF you can share, s
 
 - [API docs](http://localhost:8000/docs) while the local stack is running.
 - [GitHub Issues](https://github.com/radhofan/candidock/issues) for bugs, usage questions, and feature requests.
-- [Contributing](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) for participating in the project.
 
 <details>
 <summary><strong>Manual local setup</strong></summary>
@@ -142,3 +142,7 @@ npm run dev
 | `/chatbot` | Ask Harry about roles and candidates. |
 
 </details>
+
+## Contributing
+
+Read the [contributing guide](CONTRIBUTING.md) to claim an issue, verify your changes, and open a pull request. See the [Code of Conduct](CODE_OF_CONDUCT.md) for community expectations.
