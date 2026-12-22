@@ -1,192 +1,139 @@
-# HRFast - AI CV Ranking Engine
+# HRFast
 
-HRFast is an Applicant Tracking System powered by **LLM API**, **FastAPI**, **PostgreSQL**, and **Next.js**. It lets recruiters manage job roles, upload candidate resumes, automatically extract details, perform AI evaluations to rank candidates on interactive leaderboards, and converse with an AI assistant chatbot.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-banner-light.svg">
+    <img src="docs/assets/hero-banner-light.svg" alt="HRFast helps recruiters review and rank resumes for open roles" width="100%">
+  </picture>
+</p>
 
-### Dashboard overview
+<p align="center">
+  <a href="web/package.json"><img src="https://img.shields.io/badge/Frontend-Next.js-2563eb?style=flat-square" alt="Next.js frontend"></a>
+  <a href="api/requirements.txt"><img src="https://img.shields.io/badge/API-FastAPI-0f766e?style=flat-square" alt="FastAPI backend"></a>
+  <a href="docker-compose.yml"><img src="https://img.shields.io/badge/Local%20LLM-Ollama-7c3aed?style=flat-square" alt="Local LLM via Ollama"></a>
+</p>
 
-![Dashboard overview](web/public/images/screenshots/dashboard.png)
-
-### Upload resumes and auto-fill details
-
-![Resume upload and auto-fill details](web/public/images/screenshots/upload.png)
-
-### Candidate leaderboard and AI evaluation reports
-
-![Ranked candidate leaderboard and detailed justification](web/public/images/screenshots/leaderboard.png)
-
-### Harry Chatbot Assistant
-
-![Harry Chatbot workspace interface](web/public/images/screenshots/chatbot.png)
-
----
-
-## System Architecture
-
-```mermaid
-graph TD
-    Client["Next.js Frontend"] -->|HTTP Requests| API["FastAPI Backend"]
-    API -->|Async DB Queries| DB[("PostgreSQL Database")]
-    API -->|Unified AI Calls| LiteLLM["LiteLLM Layer"]
-    LiteLLM --> LLM["LLM (Ollama / OpenAI / Claude / Gemini)"]
-
-    subgraph Backend ["api/"]
-        API -->|Input Validation| GuardrailsIn["Input Guardrails"]
-        GuardrailsIn --> Agent["LangGraph ReAct Agent"]
-        Agent -->|Text-to-SQL Tool| SQLTool["LangChain SQLDatabase"]
-        SQLTool --> DB
-        Agent --> LiteLLM
-        Agent -->|Output Sanitization| GuardrailsOut["Output Guardrails & Fallback"]
-    end
-```
+<p align="center">
+  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
+  <a href="#features">Features</a> &nbsp;·&nbsp;
+  <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
+  <a href="#verification">Verification</a> &nbsp;·&nbsp;
+  <a href="#documentation-and-help">Help</a>
+</p>
 
 ---
 
-## What You Can Do
+**HRFast is an applicant tracking system for reviewing resumes against job requirements.** Recruiters can manage openings, import PDF resumes, run batch evaluations, and inspect ranked candidates alongside the reasoning behind their scores. The built-in Harry chatbot answers questions about roles, candidates, and results.
 
-- **Job Openings**: Manage job openings and role descriptions.
-- **Resume Uploads**: Drag-and-drop PDF resumes to import them.
-- **Auto-Extraction**: Automatically parse candidate first name, last name, email, and phone numbers during upload.
-- **Batch Evaluation**: Run batch AI evaluations to score all resumes against job requirements.
-- **Leaderboard**: View ranked candidate leaderboards based on match scores.
-- **Detailed Reports**: Inspect detailed AI justifications and identified skills for each candidate.
-- **Harry Chatbot**: Converse with an AI assistant about candidates, match scores, role counts, or statistics.
-- **Safety and Reliability**: Guardrails AI input/output validation, prompt injection prevention, and bounded retries with fallback response handling.
+## Quick Start
 
----
-
-## Tech Stack
-
-| Layer            | Technology                                                                |
-| ---------------- | ------------------------------------------------------------------------- |
-| **Frontend**     | Next.js (App Router), React, Tailwind CSS, Shadcn UI                      |
-| **State/Query**  | TanStack Query (React Query), Zustand                                     |
-| **Backend**      | FastAPI (Python 3.10+), SQLAlchemy                                        |
-| **AI Framework** | LangChain & LangGraph (ReAct Agent & SQL Tools), Guardrails AI            |
-| **LLM Gateway**  | LiteLLM (Unified multi-provider interface: Ollama, OpenAI, Claude, etc.)  |
-| **Database**     | PostgreSQL (on Windows via Scoop)                                         |
-| **AI Engine**    | Local Ollama (`ollama/llama3.2` default) or Cloud Providers (GPT, Claude) |
-
----
-
-## Docker Setup (Recommended)
-
-Run the entire application stack (PostgreSQL, Ollama, FastAPI backend, Next.js frontend, and automatic model pulling) with a single command.
-
-### 1. Start the Stack
-
-```powershell
-# Build and start all services in the foreground
-docker compose up --build
-
-# Or run in detached mode (background)
-docker compose up -d --build
-```
-
-### 2. Access the Application
-
-- **Frontend Application**: `http://localhost:3000`
-- **Backend API & Swagger Docs**: `http://localhost:8000/docs`
-- **PostgreSQL Database**: `localhost:5432` (`hr_ats_db`, user: `postgres`)
-- **Ollama LLM Server**: `http://localhost:11434` (model `llama3.2` is pulled automatically by the `ollama-pull` service)
-
-### 3. Stop the Stack
-
-```powershell
-docker compose down
-```
-
----
-
-## Manual Local Setup
-
-### 1. Database Configuration (Windows via Scoop)
-
-Scoop PostgreSQL runs on **Windows**.
-
-```powershell
-# Windows PowerShell: start Postgres
-pg_ctl start -D "%PGDATA%"
-
-# Create the database
-psql -U postgres -c "CREATE DATABASE hr_ats_db;"
-```
-
-#### Allow local connections in pg_hba.conf
-
-Ensure your Scoop PostgreSQL `pg_hba.conf` contains:
-
-```
-host    all    all    0.0.0.0/0    trust
-```
-
-And `postgresql.conf` has:
-
-```
-listen_addresses = '*'
-```
-
-Then restart Postgres: `pg_ctl restart -D "%PGDATA%"`.
-
-### 2. Ollama Setup
+With Git and Docker Compose installed, clone the repo and start the local development stack:
 
 ```bash
-# Install Ollama
-curl -fsSL https://ollama.com/install.sh | sh
-
-# Pull the model (llama3.2 recommended)
-ollama pull llama3.2
-
-# Start Ollama server (runs on http://localhost:11434)
-ollama serve
+git clone https://github.com/radhofan/hrfast.git
+cd hrfast
+docker compose up --build
 ```
 
-### 3. Backend Setup
+Open the [dashboard](http://localhost:3000) or the [interactive API docs](http://localhost:8000/docs). Compose starts PostgreSQL, Ollama, FastAPI, and Next.js, and pulls the `llama3.2` model. Allow the model download to finish before running an evaluation. Stop the stack with `docker compose down`.
+
+## Features
+
+| Feature | What it does |
+|---|---|
+| Job openings | Manage roles and their requirements. |
+| Resume import | Upload PDFs and extract candidate names, email addresses, and phone numbers. |
+| Batch evaluations | Score candidates against a role's requirements and rank them on a leaderboard. |
+| Candidate reports | Inspect the evaluation rationale and extracted skills behind each score. |
+| Harry chatbot | Ask about candidates, scores, openings, and recruiting statistics. |
+
+![HRFast dashboard with role and candidate summaries](web/public/images/screenshots/dashboard.png)
+
+<details>
+<summary><strong>Resume upload, leaderboard, and chatbot screenshots</strong></summary>
+
+![Resume upload and auto-filled candidate details](web/public/images/screenshots/upload.png)
+
+![Candidate leaderboard and detailed evaluation](web/public/images/screenshots/leaderboard.png)
+
+![Harry chatbot workspace](web/public/images/screenshots/chatbot.png)
+
+</details>
+
+## Architecture
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/architecture-light.svg">
+    <img src="docs/assets/architecture-light.svg" alt="The Next.js client calls FastAPI, which reads PostgreSQL and sends AI requests to local or cloud models through LiteLLM" width="100%">
+  </picture>
+</p>
+
+The recruiting interface is built with Next.js, React, Tailwind CSS, and shadcn/ui. FastAPI handles roles, candidates, and evaluations, with SQLAlchemy connecting to PostgreSQL. LiteLLM routes model calls to Ollama or configured cloud providers. Harry uses a LangGraph agent with a LangChain SQL tool and input and output guardrails.
+
+## Verification
+
+Once the stack is running, check the API health endpoint. To check the frontend separately, run its lint script:
+
+```bash
+curl --fail http://localhost:8000/health
+npm --prefix web ci
+npm --prefix web run lint
+```
+
+To verify the main workflow, create a role, upload a sample PDF you can share, start an evaluation, and open its result on the role leaderboard.
+
+## Documentation and Help
+
+- [API docs](http://localhost:8000/docs) while the local stack is running.
+- [GitHub Issues](https://github.com/radhofan/hrfast/issues) for bugs, usage questions, and feature requests.
+- [Contributing](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) for participating in the project.
+
+<details>
+<summary><strong>Manual local setup</strong></summary>
+
+Run PostgreSQL locally. Create `hr_ats_db` and apply [the database schema](api/db/schema.sql). Run the following from the repository root in PowerShell with PostgreSQL's CLI tools available:
 
 ```powershell
-# Navigate to the api directory
+createdb -U postgres hr_ats_db
+psql -U postgres -d hr_ats_db -f api/db/schema.sql
+```
+
+In a separate terminal, start Ollama and pull the default model with `ollama pull llama3.2`.
+
+Set `DATABASE_URL` in `api/.env` to your local PostgreSQL connection string using the `postgresql+asyncpg://` scheme. For a cloud model, set `LLM_MODEL` and its provider API key in the same file.
+
+Start the backend in PowerShell:
+
+```powershell
 cd api
-
-# Create virtual environment
 python -m venv .venv
-.venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Configure environment variables (.env)
-# Default is local Ollama (ollama/llama3.2). For OpenAI, Claude, or Gemini, update api/.env:
-# LLM_MODEL=ollama/llama3.2
-# OPENAI_API_KEY=sk-...
-
-# Start the API server
-uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m uvicorn src.main:app --reload
 ```
 
-The API is live at `http://localhost:8000`. Interactive docs: `http://localhost:8000/docs`.
-
-### 4. Frontend Setup
+From the repo root in another terminal, start the frontend:
 
 ```powershell
-# Windows PowerShell
 cd web
-
-# Install dependencies and start dev server
-npm install
+npm ci
 npm run dev
 ```
 
-The frontend is live at `http://localhost:3000`.
+</details>
 
----
+<details>
+<summary><strong>Application routes</strong></summary>
 
-## Main Routes
+| Route | Purpose |
+|---|---|
+| `/` | Dashboard and summary stats. |
+| `/roles` | Browse and create job openings. |
+| `/upload` | Upload resumes and review auto-filled details. |
+| `/role/{id}` | View the candidate leaderboard and evaluations. |
+| `/chatbot` | Ask Harry about roles and candidates. |
 
-| Path         | Purpose                                                  |
-| ------------ | -------------------------------------------------------- |
-| `/`          | Dashboard overview showing stats                         |
-| `/roles`     | List of job openings and create role form                |
-| `/upload`    | Resume upload zone with automatic candidate auto-fill    |
-| `/role/{id}` | Ranked candidate leaderboard and AI evaluation summaries |
-| `/chatbot`   | Harry Chatbot workspace interface                        |
-
----
+</details>
